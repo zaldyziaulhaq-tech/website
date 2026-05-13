@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SITTA UT</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2 style="color: var(--secondary-color);">SITTA</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="stok.html" class="nav-link">Informasi Bahan Ajar</a></li>
+                <li class="nav-item"><a href="tracking.html" class="nav-link">Tracking Pengiriman</a></li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Laporan &#9662;</a>
+                    <div class="dropdown-content">
+                        <a href="#">Monitoring Progress DO Bahan Ajar</a>
+                        <a href="#">Rekap Bahan Ajar</a>
+                    </div>
+                </li>
+                <li class="nav-item"><a href="#" class="nav-link">Histori Transaksi</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link" style="color: #ff7675;">Keluar</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content-card">
+            <div class="greeting" id="greetingContainer">
+                <h1 id="greetingText">Selamat Pagi</h1>
+                <p>Selamat datang di dashboard Sistem Informasi Tiras dan Transaksi Bahan Ajar (SITTA) Universitas Terbuka.</p>
+            </div>
+
+            <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div class="content-card" style="margin-top: 0; background: linear-gradient(135deg, #3498db, #2980b9); color: white;">
+                    <h3>Total Stok</h3>
+                    <p style="font-size: 2rem; font-weight: 700;">1,245</p>
+                </div>
+                <div class="content-card" style="margin-top: 0; background: linear-gradient(135deg, #2ecc71, #27ae60); color: white;">
+                    <h3>Pengiriman Berhasil</h3>
+                    <p style="font-size: 2rem; font-weight: 700;">85%</p>
+                </div>
+                <div class="content-card" style="margin-top: 0; background: linear-gradient(135deg, #f1c40f, #f39c12); color: white;">
+                    <h3>Dalam Proses</h3>
+                    <p style="font-size: 2rem; font-weight: 700;">12</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Set greeting based on time
+        window.addEventListener('DOMContentLoaded', () => {
+            const greetingText = document.getElementById('greetingText');
+            const userName = localStorage.getItem('loggedInUser') || 'User';
+            const hour = new Date().getHours();
+            let greeting = "";
+
+            if (hour >= 5 && hour < 11) {
+                greeting = "Selamat Pagi";
+            } else if (hour >= 11 && hour < 15) {
+                greeting = "Selamat Siang";
+            } else if (hour >= 15 && hour < 18) {
+                greeting = "Selamat Sore";
+            } else {
+                greeting = "Selamat Malam";
+            }
+
+            greetingText.innerText = `${greeting}, ${userName}!`;
+        });
+    </script>
+</body>
+</html>
